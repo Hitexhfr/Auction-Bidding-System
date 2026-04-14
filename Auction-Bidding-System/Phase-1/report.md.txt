@@ -1,0 +1,19 @@
+# Phase 1 – Database Design
+
+## Introduction
+Auction Bidding Platform is a system where users can bid on items.
+
+## Entities
+- Users
+- Auctions
+- Bids
+- Payments
+- Notifications
+
+## Relationships
+- One user can create many auctions
+- One auction can have many bids
+- One user can place many bids
+
+## Conclusion
+Database design completed successfully.

@@ -1,0 +1,17 @@
+# Phase 2 – Queries
+
+## Description
+This phase includes SQL queries and relational algebra.
+
+## Queries Covered
+1. Highest bid per auction
+2. Auctions with no bids
+3. Count bids per auction
+4. Auctions by seller
+5. All auctions
+6. Sellers list
+7. Buyers who placed bids
+8. Bids for specific auction
+9. Good feedback transactions
+10. Bids higher than starting price
+11. Winning bidder

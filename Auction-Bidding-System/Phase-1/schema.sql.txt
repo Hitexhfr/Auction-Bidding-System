@@ -1,0 +1,8 @@
+CREATE DATABASE AuctionBiddingPlatform;
+USE AuctionBiddingPlatform;
+
+CREATE TABLE Users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100),
+    email VARCHAR(150)
+);

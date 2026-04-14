@@ -1,0 +1,75 @@
+-- =========================================
+-- PHASE 2: SQL QUERIES (Auction Bidding System)
+-- =========================================
+
+
+-- Q1: Highest Bid for Each Auction
+SELECT auction_id, MAX(bid_price) AS highest_bid
+FROM Bids_On
+GROUP BY auction_id;
+
+
+-- Q2: Auctions That Have No Bids
+SELECT * FROM Auction
+WHERE auction_id NOT IN (
+    SELECT auction_id FROM Bids_On
+);
+
+
+-- Q3: Count Total Number of Bids on Each Auction
+SELECT auction_id, COUNT(*) AS total_bids
+FROM Bids_On
+GROUP BY auction_id;
+
+
+-- Q4: Show All Auctions by a Specific Seller (seller_id = 1)
+SELECT * FROM Auction
+WHERE seller_id = 1;
+
+
+-- Q5: Show All Auctions
+SELECT * FROM Auction;
+
+
+-- Q6: Get Names of All Sellers
+SELECT M.name
+FROM Member M
+JOIN Seller S ON M.member_id = S.seller_id;
+
+
+-- Q7: Get Names of Buyers Who Have Placed Bids
+SELECT DISTINCT M.name
+FROM Member M
+JOIN Buyer B ON M.member_id = B.buyer_id
+JOIN Bids_On BO ON B.buyer_id = BO.buyer_id;
+
+
+-- Q8: Show All Bids on a Specific Auction (auction_id = 1)
+SELECT * FROM Bids_On
+WHERE auction_id = 1;
+
+
+-- Q9: Find Transactions With Good Feedback (Score >= 4)
+SELECT * FROM Transaction_Table
+WHERE feedback_score >= 4;
+
+
+-- Q10: Auctions Where Bids Exceeded Starting Price
+SELECT A.auction_id, A.starting_bid,
+       MAX(B.bid_price) AS highest_bid
+FROM Auction A
+JOIN Bids_On B ON A.auction_id = B.auction_id
+GROUP BY A.auction_id, A.starting_bid
+HAVING MAX(B.bid_price) > A.starting_bid;
+
+
+-- Q11: Find Winning Bidder for Each Auction
+SELECT B.auction_id, B.buyer_id, B.bid_price
+FROM Bids_On B
+JOIN (
+    SELECT auction_id, MAX(bid_price) AS max_bid
+    FROM Bids_On
+    GROUP BY auction_id
+) AS MaxBids
+ON B.auction_id = MaxBids.auction_id
+AND B.bid_price = MaxBids.max_bid;
